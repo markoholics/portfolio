@@ -1,91 +1,75 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import MagneticButton from "@/components/MagneticButton";
-import AbstractField from "@/components/AbstractField";
-import TextReveal from "@/components/TextReveal";
+import Link from "next/link";
 import { PRICING } from "@/lib/fit-check/config";
+import HeroPipelinePanel from "@/components/home/HeroPipelinePanel";
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-
   return (
-    <section
-      ref={ref}
-      className="relative min-h-screen flex items-end overflow-hidden bg-black"
-    >
-      <motion.div style={{ y: bgY }} className="absolute inset-0">
-        <AbstractField />
-      </motion.div>
+    <section className="relative sn-page pt-28 md:pt-36 pb-16 md:pb-20 overflow-hidden">
+      <div className="sn-container">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <div>
+            <p className="sn-mono mb-6" style={{ color: "var(--sn-accent)" }}>
+              AI-native GTM engine &middot; Human approved
+            </p>
 
-      <motion.div
-        style={{ y: textY, opacity }}
-        className="container-edge relative z-10 pb-24 pt-40 w-full"
-      >
-        <div className="eyebrow mb-8 overflow-hidden">
-          <motion.span
-            initial={{ y: "100%" }}
-            animate={{ y: "0%" }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-block"
-            style={{ color: "var(--color-accent)" }}
-          >
-            AI-Native GTM Partner for Tech Founders
-          </motion.span>
+            <h1
+              className="sn-h font-bold tracking-tight text-[2.75rem] sm:text-5xl lg:text-[4.5rem] leading-[1.02]"
+              style={{ color: "var(--sn-text)" }}
+            >
+              Pipeline you can watch being built.
+            </h1>
+
+            {/* Brief section 5: keep this exact line visible as the secondary
+                heading, unchanged, so search ranking for it is protected. */}
+            <h2
+              className="sn-h font-semibold mt-5 text-xl sm:text-2xl"
+              style={{ color: "var(--sn-body)" }}
+            >
+              Building AI-Native GTM Engines for Tech Founders.
+            </h2>
+
+            <p
+              className="mt-6 text-lg leading-relaxed max-w-xl"
+              style={{ color: "var(--sn-body)" }}
+            >
+              Markoholics runs signal-led outbound and founder brand for
+              funded tech teams in India and the US. A person approves every
+              message. Every deal sits on a live dashboard you can open any
+              morning.
+            </p>
+
+            <p className="mt-4 text-base font-medium" style={{ color: "var(--sn-text)" }}>
+              Starting at{" "}
+              <span style={{ color: "var(--sn-accent)" }}>
+                &#8377;{PRICING.sprint.amount.toLocaleString("en-IN")}/month.
+              </span>{" "}
+              All engagements are outcome-based, not time-based.
+            </p>
+
+            <div className="flex flex-wrap gap-3 mt-9">
+              <Link href="/gtm-index" data-cursor-hover className="sn-btn sn-btn-solid">
+                Run my free GTM Index
+              </Link>
+              <Link href="/fit-check#pricing" data-cursor-hover className="sn-btn sn-btn-outline">
+                See What It Costs
+              </Link>
+              <Link href="/work" data-cursor-hover className="sn-btn sn-btn-outline">
+                See the Engine in Action
+              </Link>
+            </div>
+
+            <Link
+              href="/dashboard-demo"
+              data-cursor-hover
+              className="sn-link inline-block mt-6 text-sm font-medium"
+            >
+              See the live dashboard &rarr;
+            </Link>
+          </div>
+
+          <HeroPipelinePanel />
         </div>
-
-        <h1 className="text-white font-display font-medium leading-[0.95] tracking-tight text-[13vw] sm:text-[9vw] lg:text-[6vw] max-w-6xl">
-          <TextReveal text="Building AI-Native GTM Engines for Tech Founders." priority />
-        </h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="text-grey text-lg md:text-xl max-w-2xl mt-10"
-        >
-          Strategy, content, demand generation, and AI operations, run as one
-          autonomous system. Not five disconnected freelancers. We embed AI into
-          your marketing so 3 people do the work of 10, and we run it for you.
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.0 }}
-          className="text-white text-base mt-4 font-medium"
-        >
-          Starting at{" "}
-          <span style={{ color: "var(--color-accent)" }}>
-            ₹{PRICING.sprint.amount.toLocaleString("en-IN")}/month.
-          </span>
-          {" "}All engagements are outcome-based, not time-based.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.1 }}
-          className="flex flex-wrap gap-4 mt-12"
-        >
-          <MagneticButton href="/fit-check#pricing" variant="solid">
-            See What It Costs
-          </MagneticButton>
-          <MagneticButton href="/work" variant="outline">
-            See the Engine in Action
-          </MagneticButton>
-        </motion.div>
-
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -3,10 +3,10 @@ import Reveal from "@/components/Reveal";
 
 export default function StrategicPartners() {
   return (
-    <section className="section-pad py-20! bg-black border-y hairline">
+    <section className="section-pad py-20! border-y" style={{ background: "var(--sn-ground)", borderColor: "var(--sn-line)" }}>
       <div className="container-edge">
         <Reveal>
-          <span className="eyebrow block text-center mb-10">Strategic Partners</span>
+          <span className="sn-mono block text-center mb-10" style={{ color: "var(--sn-muted)" }}>Strategic Partners</span>
         </Reveal>
         <div className="flex flex-wrap items-center justify-center gap-6">
           {strategicPartners.map((partner, i) => {
