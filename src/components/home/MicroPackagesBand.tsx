@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { trackEvent } from "@/lib/analytics";
 
 export default function MicroPackagesBand() {
   return (
@@ -15,7 +18,12 @@ export default function MicroPackagesBand() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <Link href="/micro-packages" data-cursor-hover className="sn-btn sn-btn-solid">
+            <Link
+              href="/micro-packages"
+              data-cursor-hover
+              className="sn-btn sn-btn-solid"
+              onClick={() => trackEvent("micro_packages_click", { from: "home" })}
+            >
               See micro packages
             </Link>
             <Link href="/fit-check" data-cursor-hover className="sn-btn sn-btn-outline">

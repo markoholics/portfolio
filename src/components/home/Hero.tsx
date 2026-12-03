@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { PRICING } from "@/lib/fit-check/config";
 import HeroPipelinePanel from "@/components/home/HeroPipelinePanel";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Hero() {
   return (
@@ -47,7 +50,12 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-wrap gap-3 mt-9">
-              <Link href="/gtm-index" data-cursor-hover className="sn-btn sn-btn-solid">
+              <Link
+                href="/gtm-index"
+                data-cursor-hover
+                className="sn-btn sn-btn-solid"
+                onClick={() => trackEvent("cta_audit_click", { from: "home_hero" })}
+              >
                 Run my free GTM Index
               </Link>
               <Link href="/fit-check#pricing" data-cursor-hover className="sn-btn sn-btn-outline">

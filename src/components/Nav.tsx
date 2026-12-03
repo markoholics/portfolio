@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { navLinks, PRIMARY_NAV_LABELS } from "@/lib/data";
 import LogoMark from "@/components/LogoMark";
+import { trackEvent } from "@/lib/analytics";
 
 // Paid-campaign landing pages render their own hero/logo and deliberately
 // give visitors no exit route back into the rest of the site.
@@ -138,6 +139,7 @@ export default function Nav() {
             href="/gtm-index"
             data-cursor-hover
             className="sn-btn sn-btn-solid whitespace-nowrap text-[0.78rem] px-4 py-2"
+            onClick={() => trackEvent("cta_audit_click", { from: "nav" })}
           >
             Run my free GTM Index
           </Link>

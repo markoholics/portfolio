@@ -1,3 +1,7 @@
+"use client";
+
+import { trackEvent } from "@/lib/analytics";
+
 export default function AuditHandoffBand() {
   return (
     <section className="sn-container mt-10 md:mt-16">
@@ -17,7 +21,12 @@ export default function AuditHandoffBand() {
 
         {/* Plain GET form: works with no JS, hands off to /gtm-index, where
             the full tool (untouched) does the actual analysis. */}
-        <form action="/gtm-index" method="GET" className="flex-1 min-w-[280px] flex flex-wrap gap-3">
+        <form
+          action="/gtm-index"
+          method="GET"
+          className="flex-1 min-w-[280px] flex flex-wrap gap-3"
+          onSubmit={() => trackEvent("cta_audit_click", { from: "home_audit_band" })}
+        >
           <label htmlFor="audit-url" className="sn-mono w-full text-[0.65rem]">
             Your website
           </label>
