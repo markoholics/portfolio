@@ -1,6 +1,9 @@
 import Script from "next/script";
+import { IS_PREVIEW } from "@/lib/preview";
 
 export default function MetaPixel() {
+  if (IS_PREVIEW) return null;
+
   const pixelId =
     process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "534796681730457";
   if (!pixelId) return null;

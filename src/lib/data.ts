@@ -450,7 +450,18 @@ export const navLinks = [
   { label: "Happy Hour", href: "/happy-hour" },
   { label: "GTM Index", href: "/gtm-index" },
   { label: "Contact", href: "/contact" },
+  // Signal Noir redesign additions (brief section 3): nothing above is
+  // removed, these three are only added. Nav.tsx groups all eleven into
+  // a primary bar + "More" menu; Footer.tsx lists every one of them.
+  { label: "Micro Packages", href: "/micro-packages" },
+  { label: "Founder Focus", href: "/founder-focus" },
+  { label: "Dashboard Demo", href: "/dashboard-demo" },
 ];
+
+// Brief section 3: kept in the visible bar on wide screens. Everything
+// else in navLinks moves into the "More" menu + mobile drawer. Matched by
+// label since navLinks has no stable id field.
+export const PRIMARY_NAV_LABELS = ["Services", "Work", "Fit Check", "Blog", "Happy Hour"];
 
 export const CONTACT_EMAIL = "contact@markoholics.com";
 

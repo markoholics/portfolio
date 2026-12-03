@@ -145,6 +145,50 @@ export async function sendGtmAuditLeadEmail(lead: {
   return notified;
 }
 
+export async function sendFounderFocusApplicationEmail(application: {
+  name: string;
+  email: string;
+  company: string;
+  role: string;
+  website?: string | null;
+  linkedin?: string | null;
+  oneLiner: string;
+  tier: string;
+  country: string;
+}): Promise<boolean> {
+  const subject = `Founder Focus application: ${application.name} (${application.company})`;
+  const html = `
+    <h2>New Founder Focus application</h2>
+    <p><strong>Name:</strong> ${escapeHtml(application.name)}</p>
+    <p><strong>Email:</strong> ${escapeHtml(application.email)}</p>
+    <p><strong>Company:</strong> ${escapeHtml(application.company)}</p>
+    <p><strong>Role:</strong> ${escapeHtml(application.role)}</p>
+    <p><strong>Country:</strong> ${escapeHtml(application.country)}</p>
+    <p><strong>Website:</strong> ${escapeHtml(application.website || "—")}</p>
+    <p><strong>LinkedIn:</strong> ${escapeHtml(application.linkedin || "—")}</p>
+    <p><strong>Tier interested in:</strong> ${escapeHtml(application.tier)}</p>
+    <p><strong>What they build:</strong><br />${escapeHtml(application.oneLiner)}</p>
+  `;
+
+  const notified = await sendNotificationEmail({ subject, html, replyTo: application.email });
+
+  const firstName = escapeHtml(application.name.split(" ")[0] || application.name);
+  const confirmationHtml = `
+    <h2>Hey ${firstName},</h2>
+    <p>Thanks for applying to Founder Focus. We review applications on a rolling, editorial basis -- someone from the Markoholics team will follow up by email with next steps, or to let you know if now isn't the right fit.</p>
+    <p>Nothing is published without your review and approval first.</p>
+    <p>The Markoholics team</p>
+  `;
+  await sendEmail({
+    to: application.email,
+    subject: "We've got your Founder Focus application: Markoholics",
+    html: confirmationHtml,
+    replyTo: NOTIFY_EMAIL,
+  });
+
+  return notified;
+}
+
 export async function sendContactFormEmail(submission: {
   name: string;
   email: string;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { PRICING_PLANS, PRICING, formatPlanAmount, type Currency } from "@/lib/fit-check/config";
 import Reveal from "@/components/Reveal";
 import TextReveal from "@/components/TextReveal";
@@ -13,13 +14,13 @@ export default function ServicesSection() {
   const [currency, setCurrency] = useState<Currency>("INR");
 
   return (
-    <section className="section-pad bg-black border-t hairline">
-      <div className="container-edge">
+    <section className="sn-page py-16 md:py-24 border-t" style={{ borderColor: "var(--sn-line)" }}>
+      <div className="sn-container">
         <div className="grid-12 mb-16">
           <div className="col-span-12 lg:col-span-5">
             <Reveal>
-              <span className="eyebrow block mb-6">Productized Engagements</span>
-              <h2 className="text-white font-display text-4xl md:text-5xl lg:text-6xl leading-tight">
+              <p className="sn-mono mb-3" style={{ color: "var(--sn-accent)" }}>Offers</p>
+              <h2 className="sn-h font-bold text-3xl md:text-[2.75rem] leading-tight" style={{ color: "var(--sn-text)" }}>
                 <TextReveal text="Three ways to" triggerOnView as="span" className="block" />
                 <TextReveal text="work with us." triggerOnView as="span" className="block" delay={0.1} />
               </h2>
@@ -27,7 +28,7 @@ export default function ServicesSection() {
           </div>
           <div className="col-span-12 lg:col-span-5 lg:col-start-8 flex items-end">
             <Reveal delay={0.15}>
-              <p className="text-grey text-lg">
+              <p className="text-lg" style={{ color: "var(--sn-body)" }}>
                 Starting at {formatPlanAmount(PRICING.sprint.amount, "INR")} (+GST) for
                 a six month Sprint. All engagements are outcome-based,
                 not time-based. We don&apos;t sell hours, we build systems
@@ -52,7 +53,7 @@ export default function ServicesSection() {
                 {plan.highlight && (
                   <span
                     className="absolute top-0 right-8 text-[0.6rem] uppercase tracking-[0.22em] px-3 py-1.5 font-medium"
-                    style={{ background: "var(--color-accent)", color: "#000" }}
+                    style={{ background: "var(--sn-accent)", color: "var(--sn-on-accent)" }}
                   >
                     Most Popular
                   </span>
@@ -116,7 +117,7 @@ export default function ServicesSection() {
                         style={{
                           background: plan.highlight
                             ? "#000"
-                            : "var(--color-accent)",
+                            : "var(--sn-accent)",
                         }}
                       />
                       {item}
@@ -140,10 +141,13 @@ export default function ServicesSection() {
           <p className="text-grey/50 text-xs text-center mt-8">
             Not sure which tier fits? Take the Fit Check and find out in about ninety seconds.
           </p>
-          <div className="flex justify-center mt-8">
+          <div className="flex flex-wrap justify-center gap-4 mt-8">
             <MagneticButton href="/fit-check" variant="solid">
               Take the Fit Check
             </MagneticButton>
+            <Link href="/services" data-cursor-hover className="sn-btn sn-btn-outline">
+              See full service details
+            </Link>
           </div>
         </Reveal>
       </div>

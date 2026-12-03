@@ -9,10 +9,10 @@ import {
 
 export default function RoundtableTeaser() {
   return (
-    <section className="section-pad bg-black border-t hairline">
+    <section className="section-pad border-t" style={{ background: "var(--sn-ground)", borderColor: "var(--sn-line)" }}>
       <div className="container-edge text-center">
         <Reveal>
-          <span className="eyebrow block mb-8" style={{ color: "var(--color-accent)" }}>
+          <span className="eyebrow block mb-8" style={{ color: "var(--sn-accent)" }}>
             {HOMEPAGE_TEASER_COPY.eyebrow}
           </span>
           <h2 className="font-display text-white text-4xl md:text-6xl leading-[0.95] max-w-3xl mx-auto">
@@ -43,7 +43,7 @@ export default function RoundtableTeaser() {
               href={ROUNDTABLE_HOME_FORMATS_HREF}
               data-cursor-hover
               className="btn-solid justify-center min-h-[44px] w-full sm:w-auto transition-colors hover:brightness-110"
-              style={{ backgroundColor: "var(--color-accent)", color: "#ffffff" }}
+              style={{ backgroundColor: "var(--sn-accent)", color: "#ffffff" }}
             >
               {HOMEPAGE_TEASER_COPY.secondaryLink}
             </a>

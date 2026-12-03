@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import Nav from "@/components/Nav";
@@ -9,18 +9,28 @@ import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import MetaPixel from "@/components/analytics/MetaPixel";
 import ImpactTag from "@/components/analytics/ImpactTag";
 import PlausibleAnalytics from "@/components/analytics/PlausibleAnalytics";
+import PreviewBanner from "@/components/shell/PreviewBanner";
 import { SITE_URL, organizationJsonLd } from "@/lib/seo";
+import { IS_PREVIEW } from "@/lib/preview";
 
-// Only weights actually referenced in the codebase (font-medium / .eyebrow)
-// are loaded — every other weight is a font file request nobody uses.
+// Signal Noir (brief section 4): Space Grotesk 500/600/700 for headings,
+// Inter 400/500/600 for body, JetBrains Mono 400/500 for small uppercase
+// labels. All three load through next/font (self-hosted, no layout shift,
+// swapped in automatically by next/font's own font-display handling).
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["500"],
+  weight: ["500", "600", "700"],
 });
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
 });
@@ -55,6 +65,9 @@ export const metadata: Metadata = {
   verification: process.env.GOOGLE_SITE_VERIFICATION
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }
     : undefined,
+  robots: IS_PREVIEW
+    ? { index: false, follow: false }
+    : undefined,
 };
 
 export default function RootLayout({
@@ -65,7 +78,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-black">
         <script
@@ -85,6 +98,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
         </MotionConfig>
+        <PreviewBanner />
       </body>
     </html>
   );
