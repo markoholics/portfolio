@@ -105,7 +105,7 @@ export default function MicroPackagesContent() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
           {microPackages.map((pkg) => (
-            <div key={pkg.id} className="sn-card p-7 md:p-8 flex flex-col">
+            <div key={pkg.id} id={pkg.id === "founder-voice" ? "founder-voice" : undefined} className="sn-card p-7 md:p-8 flex flex-col scroll-mt-28">
               <h2 className="sn-h font-semibold text-2xl" style={{ color: "var(--sn-text)" }}>{pkg.name}</h2>
               <p className="sn-mono mt-2" style={{ color: "var(--sn-signal)" }}>{pkg.tag}</p>
               <p className="mt-3 text-sm leading-relaxed flex-1" style={{ color: "var(--sn-body)" }}>
