@@ -17,7 +17,7 @@ export default function Footer() {
   if (FOOTER_FREE_ROUTES.includes(pathname)) return null;
 
   return (
-    <footer className="border-t hairline bg-black">
+    <footer className="border-t hairline sn-shell-panel">
       <div className="container-edge py-20">
         <div className="grid-12">
           <div className="col-span-12 lg:col-span-5">

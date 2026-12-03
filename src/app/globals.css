@@ -7,6 +7,23 @@
   --color-charcoal: #333333;
   --color-black: #000000;
   --color-accent: #00D4FF;
+
+  /* Signal Noir: additive surface/radius/motion tokens for the redesign
+     branch shell. These extend the existing black/white/accent palette
+     above rather than replace it, so every preserved page keeps its
+     current look untouched. */
+  --sn-surface-0: #000000;
+  --sn-surface-1: #0a0a0c;
+  --sn-surface-2: #121216;
+  --sn-border: rgba(217, 217, 217, 0.14);
+  --sn-accent: #00D4FF;
+  --sn-accent-dim: rgba(0, 212, 255, 0.4);
+  --sn-radius-sm: 4px;
+  --sn-radius-md: 8px;
+  --sn-container-max: 1440px;
+  --sn-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sn-motion-fast: 200ms;
+  --sn-motion-base: 400ms;
 }
 
 @theme inline {
@@ -153,6 +170,14 @@
 
   .hairline {
     border-color: rgba(217, 217, 217, 0.16);
+  }
+
+  /* Signal Noir shell surface: used by the redesigned nav/footer shell
+     for a slightly more layered dark surface than the flat black used
+     on preserved pages' own content. */
+  .sn-shell-panel {
+    background: var(--sn-surface-1);
+    border-color: var(--sn-border);
   }
 }
 

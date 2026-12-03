@@ -81,7 +81,7 @@ export default function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-black z-[950] flex flex-col"
+            className="fixed inset-0 sn-shell-panel z-[950] flex flex-col"
           >
             <div className="container-edge flex items-center justify-between h-20">
               <span className="font-display text-lg text-white">MARKOHOLICS</span>
