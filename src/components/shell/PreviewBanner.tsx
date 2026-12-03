@@ -6,7 +6,7 @@ export default function PreviewBanner() {
   return (
     <div
       className="fixed bottom-0 left-0 right-0 z-[200] py-2 text-center text-[0.65rem] uppercase tracking-[0.2em] font-medium"
-      style={{ background: "var(--color-accent)", color: "#000" }}
+      style={{ background: "var(--sn-accent)", color: "var(--sn-on-accent)" }}
     >
       Preview build, not live
     </div>
