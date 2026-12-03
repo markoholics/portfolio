@@ -7,6 +7,7 @@ import TextReveal from "@/components/TextReveal";
 import MagneticButton from "@/components/MagneticButton";
 import FAQAccordion from "@/components/FAQAccordion";
 import ServicesPricingGrid from "@/components/services/ServicesPricingGrid";
+import MicroPackagesBand from "@/components/home/MicroPackagesBand";
 import { webPageJsonLd, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -49,6 +50,10 @@ export default function ServicesPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* Brief section 6: new section appended below the existing offers.
+          No micro-package prices appear here -- only on /micro-packages. */}
+      <MicroPackagesBand />
 
       <section className="border-t hairline">
         <div className="container-edge py-24">
