@@ -276,3 +276,23 @@ keeps returning 200 on its own content, confirmed by
 - `gtm-audit`'s own prior design is untouched by this branch; if you'd
   like it brought into Signal Noir visually at some point, say so and
   I'll scope that as its own pass rather than guessing at it here.
+
+### Vercel build note (no code change needed)
+
+After the final commit (`ae08c83`), the `markoholics-portfolio` Vercel
+project's build failed once with `Module not found: Can't resolve
+'@vercel/turbopack-next/internal/font/google/font'` / `next/font/google
+queries have exactly one entry`, pointing at the JetBrains Mono loader in
+`src/app/layout.tsx`. The `portfolio` project built the identical commit
+successfully in the same window, and a local `npm run build` (Turbopack)
+has succeeded on every run throughout this task, including after the
+JetBrains Mono loader was added. A plain retry of the same commit (no
+code change) on `markoholics-portfolio` then built successfully too, and
+the failed deployment's own logs showed it had restored a Turbopack
+build cache from a previous deployment right before hitting the font
+module-resolution error. Taken together, this points to a one-off,
+cache-related Turbopack/`next/font/google` flake on Vercel's build
+infrastructure rather than a bug in this branch's font setup -- both
+Vercel projects are confirmed `READY` on `ae08c83` as of this writing.
+If a future deploy on this branch hits the same error, a plain retry (or
+a redeploy with the build cache cleared) is the fix, not a code change.
