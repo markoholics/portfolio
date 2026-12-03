@@ -4,6 +4,7 @@ import StrategicPartners from "@/components/home/StrategicPartners";
 import PartnerStack from "@/components/home/PartnerStack";
 import ProblemSection from "@/components/home/ProblemSection";
 import ServicesSection from "@/components/home/ServicesSection";
+import SignalBands from "@/components/home/SignalBands";
 import FeaturedWork from "@/components/home/FeaturedWork";
 import ApproachSection from "@/components/home/ApproachSection";
 import AiStackSection from "@/components/home/AiStackSection";
@@ -24,6 +25,7 @@ export default function Home() {
       <PartnerStack />
       <ProblemSection />
       <ServicesSection />
+      <SignalBands />
       <FeaturedWork />
       <ApproachSection />
       <AiStackSection />
