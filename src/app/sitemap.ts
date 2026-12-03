@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/lib/data";
 import { blogPosts } from "@/lib/blog";
+import { founderFocusInterviews } from "@/content/founder-focus";
 import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,6 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/gtm-index`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.3 },
+    // Signal Noir redesign additions (brief section 8 names the first two
+    // explicitly; Founder Focus is added for the same reason).
+    { url: `${SITE_URL}/micro-packages`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/dashboard-demo`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/founder-focus`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/founder-focus/apply`, changeFrequency: "monthly", priority: 0.5 },
   ];
 
   const caseStudyRoutes: MetadataRoute.Sitemap = caseStudies.map((cs) => ({
@@ -31,5 +38,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: post.dateModified,
   }));
 
-  return [...staticRoutes, ...caseStudyRoutes, ...blogRoutes];
+  const founderFocusRoutes: MetadataRoute.Sitemap = founderFocusInterviews
+    .filter((i) => !i.fictional)
+    .map((i) => ({
+      url: `${SITE_URL}/founder-focus/${i.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      lastModified: i.publishedDate,
+    }));
+
+  return [...staticRoutes, ...caseStudyRoutes, ...blogRoutes, ...founderFocusRoutes];
 }
