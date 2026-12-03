@@ -9,7 +9,9 @@ import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import MetaPixel from "@/components/analytics/MetaPixel";
 import ImpactTag from "@/components/analytics/ImpactTag";
 import PlausibleAnalytics from "@/components/analytics/PlausibleAnalytics";
+import PreviewBanner from "@/components/shell/PreviewBanner";
 import { SITE_URL, organizationJsonLd } from "@/lib/seo";
+import { IS_PREVIEW } from "@/lib/preview";
 
 // Only weights actually referenced in the codebase (font-medium / .eyebrow)
 // are loaded — every other weight is a font file request nobody uses.
@@ -55,6 +57,9 @@ export const metadata: Metadata = {
   verification: process.env.GOOGLE_SITE_VERIFICATION
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }
     : undefined,
+  robots: IS_PREVIEW
+    ? { index: false, follow: false }
+    : undefined,
 };
 
 export default function RootLayout({
@@ -85,6 +90,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
         </MotionConfig>
+        <PreviewBanner />
       </body>
     </html>
   );

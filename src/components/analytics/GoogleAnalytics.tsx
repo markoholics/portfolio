@@ -1,6 +1,9 @@
 import Script from "next/script";
+import { IS_PREVIEW } from "@/lib/preview";
 
 export default function GoogleAnalytics() {
+  if (IS_PREVIEW) return null;
+
   const measurementId =
     process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "G-E1MK9E6XSR";
   if (!measurementId) return null;
