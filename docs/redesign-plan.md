@@ -159,8 +159,120 @@ rather than retype it twice here.
   demo into a "More" menu with a mobile drawer, rather than guess a
   different split.
 
-## What I'm not doing yet
+## Status: all 11 steps above are done
 
-No code outside this plan file has changed. I'll start on step 1 (preview
-safeguards) once you've reviewed this plan, per the brief's own
-instruction to stop here first.
+Every step landed as its own commit on `redesign/signal-noir` (see git
+log), building and passing lint/tests/build after each one. This section
+replaces the earlier "what I'm not doing yet" with what actually shipped
+and what's still open.
+
+### Mockup as the visual source of record
+
+Partway through this pass, a concrete HTML mockup (four boards: Home,
+Offers and pricing, Live dashboard, Free GTM audit) was supplied. Its
+decompressed CSS confirmed the brief's section 4 palette exactly (ground
+`#09090B`, raised `#111115`, line `#23232B`/`#2E2E38`, text `#F4F4F1`,
+body `#B4B4BF`, muted `#8A8A96`, accent `#4D82FF`/`#7AA2FF`, signal
+`#6FE3FF`, on-accent `#06070A`), Space Grotesk/Inter/JetBrains Mono, and
+its five keyframes (tick, pulse, grow, feed, scan) -- no hex conflict to
+resolve. `globals.css`'s `--sn-*` tokens, the home page's Hero/
+SignalTicker/Diagnosis/offers-ladder/dashboard-teaser/proof/fit-filter/
+audit-band sections, and `/dashboard-demo`'s tabs were all built against
+this mockup's actual markup and copy where it didn't conflict with
+protected content.
+
+One deliberate exception: the mockup's own "Offers and pricing" board
+shows **four** tiers (adds a "Done For You" tier at "from ₹60,000/month")
+and its own placeholder proof figures ("£500K+", "10%", "360+", each
+flagged "confirm before publishing" in the mockup's source). Neither is
+used: the brief's section 6 explicitly specifies **three** micro
+packages (Founder Voice, Done With You, Do It Yourself) and section 2
+protects today's real proof figures from being rewritten or invented.
+Where the mockup's content and the brief's/repo's protected content
+conflict, the protected content wins; the mockup's CSS and layout
+patterns are still reused throughout.
+
+### What got built, step by step
+
+1. **Tokens/fonts/shell**: full `--sn-*` system in `globals.css` (exact
+   hex above), `next/font` for Space Grotesk 500/600/700, Inter
+   400/500/600, JetBrains Mono 400/500 (new), the brief's five keyframes
+   plus `prefers-reduced-motion` guards, and a real restyle of `Nav.tsx`
+   (not just its mobile drawer) and `Footer.tsx` (not just its
+   background).
+2. **Home page**: the full 13-section order from brief section 5,
+   replacing the earlier placeholder `SignalBands` teaser. The existing
+   hero copy/CTAs are preserved verbatim per the brief's own instruction.
+   Dropped from home in this pass (content untouched in its own file,
+   just not linked from home any more): the AI workflow stack table, the
+   old bottom CTA band, the GTM Index teaser (superseded by the new audit
+   band) and the "Trusted by founders" client strip (now redundant with
+   Proof's case study cards). **Flagging for your approval**: if you'd
+   rather any of these stay on the homepage, say so and I'll re-add them.
+3. **`config/pricing.ts` + `/micro-packages`**: three packages, INR/USD
+   toggle persisted to `localStorage`, hypothesis/confirmed/live
+   statuses, "Draft price" marker shown only when
+   `NEXT_PUBLIC_IS_PREVIEW` is set, comparison table, links to
+   `/fit-check` and `/services`.
+4. **Micro packages band on `/services`**: appended below the existing
+   offers, no prices shown there, reuses the home page's band component.
+5. **`/founder-focus` + `/apply` + `/[slug]` + distribution docs**: one
+   fictional, clearly labelled sample interview; `[LIST SIZE]`,
+   `[N per month]`, `[INR TBC]` placeholders; "Coming in the live build"
+   states for the empty payment/booking links; application form writes
+   to Supabase + emails the team, mirroring the existing contact-form
+   pattern exactly.
+6. **`/dashboard-demo` + `data/demo-dashboard.ts` + phase-2 doc**: three
+   tabs matching the mockup's Dashboard board, fictional company names
+   only, "Illustrative data" on every view.
+7. **Nav/sitemap/structured data**: regrouping and the new persistent
+   GTM Index button landed in step 1 (components, not a separate pass);
+   sitemap gained `/micro-packages`, `/dashboard-demo`, `/founder-focus`,
+   `/founder-focus/apply` and real interview slugs; every new page has
+   its own `WebPage`/`Article`/`Person` JSON-LD. The `/gtm-audit`
+   redirect was skipped (see below).
+8. **Shell QA pass**: built locally, screenshotted home, services,
+   fit-check, happy-hour, both PHP blog posts, both case studies,
+   gtm-index, about, contact, privacy, terms, micro-packages,
+   founder-focus and dashboard-demo at desktop and mobile widths. No
+   preserved page needed a style override -- the existing black/white/
+   cyan palette already reads cleanly against the new dark Nav/Footer
+   shell.
+9. **`scripts/check-urls.ts`**: verified against a local production
+   build -- all 32 original URLs return 200, `/gtm-audit` returns 200
+   (not a 301, by design), and every content-identity check (Fit Check
+   pricing, GTM Index hero, both case studies' figures/testimonials,
+   both PHP posts) passes.
+10. **`docs/go-live-checklist.md`**: written, not executed.
+
+### Resolved conflict: `/gtm-audit` → `/gtm-index` redirect (skipped)
+
+The brief's section 3/8 asks for a 301 from `/gtm-audit` to `/gtm-index`.
+This repo's `/gtm-audit` is a real, live landing page with its own
+working Razorpay Standard Checkout (`src/app/api/gtm-audit/*`), not a
+placeholder. Adding the redirect would 301 away a page mid-checkout flow
+for anyone who has it bookmarked or linked from an ad campaign. Per the
+brief's own rule ("if an instruction conflicts with what the repo
+actually does, follow the repo"), **no redirect was added**. `/gtm-audit`
+keeps returning 200 on its own content, confirmed by
+`scripts/check-urls.ts`.
+
+### Still open (need your input; everything else works today with these as visible placeholders)
+
+- USD prices for Founder Voice and Done With You, and the Do It Yourself
+  price (all `[PRICE]`/`[USD TBC]` today).
+- Founder Focus Live's INR price (`[INR TBC]`), monthly interview cap
+  (`[N per month]`), confirmed email list size
+  (`NEXT_PUBLIC_FOUNDER_FOCUS_REACH`, shows `[LIST SIZE]`), and
+  `FOUNDER_FOCUS_PAYMENT_URL`/`FOUNDER_FOCUS_BOOKING_URL` (both empty,
+  "Coming in the live build" shown instead).
+- Real client/partner logo files for the Proof section (currently
+  bracketed placeholders alongside the real client names).
+- A real founder photo and an unlisted video URL per real Founder Focus
+  interview, once one exists (`src/content/founder-focus.ts`).
+- Whether you want the AI workflow stack / old CTA band / GTM Index
+  teaser / client strip (dropped from home, see step 2 above) restored
+  somewhere.
+- `gtm-audit`'s own prior design is untouched by this branch; if you'd
+  like it brought into Signal Noir visually at some point, say so and
+  I'll scope that as its own pass rather than guessing at it here.
